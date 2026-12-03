@@ -1,17 +1,48 @@
-# facts_app_saidov
+# Карточки с фактами о космосе (Facts App)
 
-A new Flutter project.
+Интерактивное Flutter-приложение для просмотра интересных фактов о космосе. При нажатии на кнопку приложение случайным образом выбирает карточку с изображением, заголовком и познавательным фактом.
 
-## Getting Started
+**Автор:** Саидов Б. М.  
+**Группа:** ИСП-243  
+**Дата сдачи:** 03.12.2026  
 
-This project is a starting point for a Flutter application.
+## Стек и версии
+* **Flutter:** 3.35+ *(впиши точные цифры из `flutter --version`)*
+* **Dart:** 3.9+
+* **Платформа:** Web (Google Chrome)
+* **IDE:** VS Code
 
-A few resources to get you started if this is your first Flutter project:
+## Скриншот приложения
+![Скриншот приложения Карточки с фактами](img/step6_Саидов.png)
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
+## Структура проекта (`lib/`)
+* `main.dart` — точка входа в приложение, настройка `MaterialApp` и `Scaffold` с отключённым баннером DEBUG.
+* `gradient_container.dart` — `StatelessWidget`, создающий фоновый линейный градиент (`LinearGradient`) из переданного списка цветов.
+* `fact_viewer.dart` — `StatefulWidget`, управляющий состоянием текущей карточки и случайным выбором факта через `Random()` и `setState()`.
+* `styled_text.dart` — переиспользуемый `StatelessWidget` для стилизованного отображения заголовков и текста фактов.
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+## Как запустить
+```bash
+git clone <ВСТАВЬ_ССЫЛКУ_НА_РЕПОЗИТОРИЙ>
+cd facts_app_saidov
+flutter pub get
+flutter run -d chrome
+```
+
+## Что изучили
+1. Построение пользовательского интерфейса во Flutter с помощью дерева виджетов (`MaterialApp`, `Scaffold`, `Container`, `Column`, `Padding`).
+2. Разделение приложения на независимые виджет-классы в отдельных файлах в папке `lib/`.
+3. Передачу данных и стилей через параметры конструкторов `StatelessWidget`.
+4. Управление динамическим состоянием экрана с помощью `StatefulWidget` и метода `setState()`.
+5. Подключение локальных графических ресурсов (`assets/images/`) через конфигурационный файл `pubspec.yaml`.
+6. Ведение истории разработки в системе контроля версий Git и публикацию проекта на GitHub.
+
+## Ответы на контрольные вопросы
+*(Примечание: на последней странице методички список вопросов не попал в кадр — вставь сюда 3–4 вопроса с конца документа, если они есть на следующей странице, или оставь эти базовые ответы).*
+
+1. **Зачем разбивать интерфейс на отдельные виджеты и файлы?**  
+   Это повышает читаемость кода, упрощает поиск ошибок и позволяет переиспользовать готовые компоненты (например, `StyledText`) в разных частях экрана.
+2. **В чём разница между `StatelessWidget` и `StatefulWidget`?**  
+   `StatelessWidget` статичен и не меняет своё состояние после отрисовки, а `StatefulWidget` хранит изменяемые данные в объекте `State` и обновляет интерфейс при вызове `setState()`.
+3. **Для чего нужен метод `setState()`?**  
+   Он уведомляет фреймворк Flutter о том, что внутреннее состояние виджета изменилось, и запускает повторный вызов метода `build()` для перерисовки интерфейса с новыми данными.
